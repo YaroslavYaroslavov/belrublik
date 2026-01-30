@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>БелРублик 2.0</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="game-container">
+      <header>
+        <h2 style="margin: 0">БелРублик 2.0</h2>
+      </header>
+
+      <div class="stats-bar">
+        <div>
+          💰 Наличные: <b><span id="balance">0.00</span> BYN</b>
+        </div>
+        <div>🏦 В банке: <span id="deposit">0.00</span></div>
+        <div>📅 День: <span id="day">1</span>/30</div>
+        <div>⚡ Энергия: <span id="energy-text">100</span>%</div>
+        <div class="energy-container"><div id="energy-fill"></div></div>
+      </div>
+
+      <div id="screen-main" class="screen active">
+        <h3>Твоя цель: 500 BYN</h3>
+        <div id="event-log"></div>
+        <button class="btn" onclick="game.nextDay()">
+          Завершить день (Восстановить ⚡)
+        </button>
+      </div>
+
+      <div id="screen-work" class="screen">
+        <h3>Доступные работы</h3>
+        <div id="job-list"></div>
+      </div>
+
+      <div id="screen-shop" class="screen">
+        <h3>Магазин «Буслiк»</h3>
+        <div id="shop-list"></div>
+      </div>
+
+      <div id="screen-bank" class="screen">
+        <h3>БелИнвестБанк</h3>
+        <div class="item-card">
+          <div>
+            <strong>Депозит</strong><br /><small>+5% каждые 3 дня</small>
+          </div>
+          <button class="btn" style="width: auto" onclick="game.depositMoney()">
+            Положить 5 BYN
+          </button>
+        </div>
+        <button
+          class="btn"
+          style="background: #666"
+          onclick="game.withdrawMoney()"
+        >
+          Забрать всё
+        </button>
+      </div>
+
+      <nav>
+        <button onclick="game.showScreen('main')">🏠 ДОМ</button>
+        <button onclick="game.showScreen('work')">🛠 РАБОТА</button>
+        <button onclick="game.showScreen('shop')">🛒 МАГАЗИН</button>
+        <button onclick="game.showScreen('bank')">🏦 БАНК</button>
+      </nav>
+    </div>
+
+    <!-- Контейнер для мини-игр -->
+    <div id="minigame-overlay" class="hidden">
+      <div id="minigame-content">
+        <!-- Сюда будет рендериться конкретная игра -->
+      </div>
+      <button
+        class="btn btn-alt"
+        id="close-game"
+        onclick="minigameEngine.stop()"
+      >
+        Сдаться
+      </button>
+    </div>
+
+    <script src="main.js"></script>
+    <!-- Подключаем файлы игр -->
+    <script src="games/berryGame.js"></script>
+  </body>
+</html>
